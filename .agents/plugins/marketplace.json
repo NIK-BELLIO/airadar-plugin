@@ -1,0 +1,12 @@
+{
+  "name": "airadar",
+  "description": "AI Radar video editing for coding agents",
+  "owner": { "name": "AI Radar", "url": "https://airadar.me" },
+  "plugins": [
+    {
+      "name": "airadar",
+      "source": "./plugins/airadar",
+      "description": "Raw footage in, finished edit out - plus shorts, thumbnails and AI Radar's studio tools."
+    }
+  ]
+}
