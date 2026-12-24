@@ -11,7 +11,7 @@ The user hands over footage; you hand back a finished video. You are the editor:
 
 | Route | When | How |
 |---|---|---|
-| **AI Radar studio** (cloud) | they want a designed reel: motion-graphic cards, icons, B-roll, 60+ looks, Persian/Arabic captions done right; file up to 24 MB | `edit_my_video` tool (section 3) |
+| **AI Radar studio** (cloud) | they want a designed reel: the speaker cut out on a designed set, motion-graphic cards, icons, B-roll, 18 looks, Persian/Arabic captions done right; file up to 24 MB | `edit_my_video` tool (section 3) |
 | **Local** | long videos, privacy, offline, many files, YouTube long-form, or no AI Radar account | `airadar_edit.py` (section 2) |
 
 If the airadar tools are not connected, use Local. If both work and they asked for a "reel" with no other hint, use the studio and say Local is there for full control.
@@ -47,7 +47,7 @@ Work in a folder next to the video (`<name>_edit/`). Steps:
 1. A link (Drive/Dropbox set to anyone-with-link, or a direct file): `edit_my_video` with `video_url`.
    A file attached in the chat: pass it as `file`.
    A file on this computer: `get_upload_link`, then `curl -sS -T "<file>" "<upload_url>"`, then `edit_my_video` with `upload_id`. Over 24 MB: shrink first, `ffmpeg -i in.mp4 -vf scale=-2:720 -c:v libx264 -crf 26 -preset veryfast -c:a aac -b:a 128k small.mp4`.
-2. Choose for them from what they said: `style` (the look; `pro-viral` default; the newest looks put the speaker, cut out, on a designed set: `pro-ink`, `pro-glass`, `pro-candle`, `pro-blue`, `pro-crimson`, `pro-collage`, `pro-museum`, `pro-pixel` and more), `mode: graphic` for a voice-over-graphics video with no person, `aspect`, `hook`, `name`/`role` for a lower third, `cta`, `captions_language` to translate captions.
+2. Choose for them from what they said: `style` (leave it out and AI Radar's director picks the look from what is said; or name one the tool lists, e.g. `pro-ink`, `pro-glass`, `pro-candle`, `pro-blue`, `pro-crimson`, `pro-collage`, `pro-museum`, `pro-pixel`), `mode: graphic` for a voice-over-graphics video with no person, `aspect`, `hook`, `name`/`role` for a lower third, `cta`, `captions_language` to translate captions.
 3. Give them the link. Opening it runs the edit in their browser (about a minute); they press Export for the MP4. `render_video` + `get_video_status` render it on the server when that service is on.
 
 ## 4. Editing rules (both routes)
