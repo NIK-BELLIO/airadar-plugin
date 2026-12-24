@@ -5,7 +5,7 @@ description: Find the best moments in a long video (podcast, interview, webinar,
 
 # Long video -> shorts (AI Radar)
 
-Uses the same engine as `edit-raw-video`: `scripts/airadar_edit.py` in this plugin (Claude Code: `${CLAUDE_PLUGIN_ROOT}/scripts/airadar_edit.py`). Read that skill's section 2 if you have not used it in this conversation.
+Uses the same engine as `edit-raw-video`: `scripts/airadar_edit.py` at this plugin's root, two folders up from this skill (`${CLAUDE_PLUGIN_ROOT}/scripts/airadar_edit.py` where the agent sets that variable). Read that skill's section 2 if you have not used it in this conversation.
 
 1. `probe` the video, then `transcribe <video> --out words.json` (long files take a while; tell the user once and wait).
 2. Read the transcript with its times (`words.json` -> `segments`). Pick 3-8 moments, each 20-60 s, that **stand alone**: a clear opening line, one idea, a payoff (an answer, a number, a strong opinion, a story's turn, a laugh). Score each 1-10 on: hook in the first sentence, stands alone without context, payoff, emotion or surprise, usefulness. Drop anything under 6.

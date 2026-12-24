@@ -1,7 +1,7 @@
 {
   "name": "airadar",
   "displayName": "AI Radar Video Editor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Give it raw footage, get a finished edit: pauses, um/uh and retakes cut, camera changes, word-timed captions, hook, cutaways, music and loudness - locally with FFmpeg, or in AI Radar's studio with designed looks. Plus shorts from long videos, thumbnails, carousels and AI Radar's studio tools.",
   "author": {
     "name": "AI Radar",
@@ -21,6 +21,6 @@
   ],
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://airadar.me/privacy/",
-  "supportUrl": "https://airadar.me/assistant",
+  "supportUrl": "https://airadar.me/plugin/#support",
   "documentationUrl": "https://airadar.me/plugin/"
 }

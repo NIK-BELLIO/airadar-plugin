@@ -11,14 +11,14 @@ The user hands over footage; you hand back a finished video. You are the editor:
 
 | Route | When | How |
 |---|---|---|
-| **AI Radar studio** (cloud, free) | they want a designed reel: motion-graphic cards, icons, B-roll, 30+ looks, Persian/Arabic captions done right; file up to 24 MB | `edit_my_video` tool (section 3) |
+| **AI Radar studio** (cloud) | they want a designed reel: motion-graphic cards, icons, B-roll, 60+ looks, Persian/Arabic captions done right; file up to 24 MB | `edit_my_video` tool (section 3) |
 | **Local** | long videos, privacy, offline, many files, YouTube long-form, or no AI Radar account | `airadar_edit.py` (section 2) |
 
 If the airadar tools are not connected, use Local. If both work and they asked for a "reel" with no other hint, use the studio and say Local is there for full control.
 
 ## 2. Local route
 
-The engine is `scripts/airadar_edit.py` in this plugin (Claude Code: `${CLAUDE_PLUGIN_ROOT}/scripts/airadar_edit.py`). Every command prints JSON. Needs `ffmpeg`/`ffprobe` and `pip install faster-whisper` (first run downloads the speech model, ~500 MB for `small`). Run `python airadar_edit.py probe <video>` first; it tells you what is missing.
+The engine is `scripts/airadar_edit.py` at this plugin's root, two folders up from this skill (`${CLAUDE_PLUGIN_ROOT}/scripts/airadar_edit.py` where the agent sets that variable). Every command prints JSON. Needs `ffmpeg`/`ffprobe` and `pip install faster-whisper` (first run downloads the speech model, ~500 MB for `small`). Run `python airadar_edit.py probe <video>` first; it tells you what is missing.
 
 Work in a folder next to the video (`<name>_edit/`). Steps:
 
@@ -34,7 +34,7 @@ Work in a folder next to the video (`<name>_edit/`). Steps:
    - `--aspect` 9:16 (Reels/TikTok/Shorts), 16:9 (YouTube), 1:1, 4:5, or `source`.
    - `--captions` bold | lime | karaoke | clean | minimal | none. `--accent "#FFD23F"` sets the spoken-word colour and hook card. Persian/Arabic switch to an RTL font automatically (install Vazirmatn for the best result, or pass `--font`).
    - `--punch 1.14` gives each cut its own camera (wide / medium / close, never the same twice) so jump cuts read as edits. `--punch 1` turns it off.
-   - `--music airadar` fetches a free CC0 track from airadar.me (`--mood` lofi, upbeat, epic, chill, funk, electro, phonk, rnb, happy, disco), or pass a file, or leave out. Music is ducked under the voice.
+   - `--music airadar` fetches a CC0 track from airadar.me (`--mood` lofi, upbeat, epic, chill, funk, electro, phonk, rnb, happy, disco), or pass a file, or leave out. Music is ducked under the voice.
    - `--inserts cut.json` lays the user's own clips or photos over the speaker while the voice runs on: `[{"at": 6.2, "dur": 2.4, "file": "house.mp4", "from": 3}]` (`at` is on the EDITED timeline - take it from the word times you read).
    - Voice clean-up and -14 LUFS are on by default (`--no-clean-voice` to skip).
 6. **Check.** `review final.mp4 --out review` writes a contact sheet and checks loudness, black and frozen frames. Open the sheet and look at it yourself: face never covered by text, captions inside the frame, nothing cut mid-word. Fix and render again before you show anything.
@@ -45,10 +45,10 @@ Work in a folder next to the video (`<name>_edit/`). Steps:
 ## 3. AI Radar studio route
 
 1. A link (Drive/Dropbox set to anyone-with-link, or a direct file): `edit_my_video` with `video_url`.
-   A file attached in ChatGPT: pass it as `file`.
+   A file attached in the chat: pass it as `file`.
    A file on this computer: `get_upload_link`, then `curl -sS -T "<file>" "<upload_url>"`, then `edit_my_video` with `upload_id`. Over 24 MB: shrink first, `ffmpeg -i in.mp4 -vf scale=-2:720 -c:v libx264 -crf 26 -preset veryfast -c:a aac -b:a 128k small.mp4`.
-2. Choose for them from what they said: `style` (the look; `pro-viral` default), `mode: graphic` for a voice-over-graphics video with no person, `aspect`, `hook`, `name`/`role` for a lower third, `cta`, `captions_language` to translate captions.
-3. Give them the link. Opening it runs the edit in their browser (about a minute, free); they press Export for the MP4. `render_video` + `get_video_status` render it on the server when that service is on.
+2. Choose for them from what they said: `style` (the look; `pro-viral` default; the newest looks put the speaker, cut out, on a designed set: `pro-ink`, `pro-glass`, `pro-candle`, `pro-blue`, `pro-crimson`, `pro-collage`, `pro-museum`, `pro-pixel` and more), `mode: graphic` for a voice-over-graphics video with no person, `aspect`, `hook`, `name`/`role` for a lower third, `cta`, `captions_language` to translate captions.
+3. Give them the link. Opening it runs the edit in their browser (about a minute); they press Export for the MP4. `render_video` + `get_video_status` render it on the server when that service is on.
 
 ## 4. Editing rules (both routes)
 
